@@ -14,6 +14,7 @@ html[data-demo] body{padding-top:0}  /* η λωρίδα του μενού DEMO �
 .wg .by{font-size:12px}
 .wg .pick2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .wg .cat{min-height:360px;--pw:104px;border-radius:16px}
+.wg .cat::after{border-width:3px}  /* πιο λεπτό περίγραμμα στο widget */
 .wg .cat .go{font-size:14px}
 @media (max-width:560px){.wg .pick2{grid-template-columns:1fr}}
 @media (max-width:760px){
