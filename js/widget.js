@@ -15,9 +15,8 @@ const S = demo && localStorage.getItem('vk_awards_26_sponsor') === '1' ? { name:
 const byName = (a, b) => a.title.localeCompare(b.title, 'en', { sensitivity: 'base', numeric: true });
 await V.load();
 app.innerHTML = `<div class="box">
-  <i class="blob" data-shape="wave3" data-tone="violet" data-rot="-14" style="width:110px;left:-30px;top:12px"></i>
-  <i class="blob" data-shape="star" data-tone="pink" data-layer="front" style="width:46px;left:38%;top:16px"></i>
-  <i class="blob" data-shape="coil" data-tone="blue" style="width:70px;left:30%;bottom:6px"></i>
+  <i class="blob ws-a" data-shape="wave3" data-tone="violet" data-rot="-14"></i>
+  <i class="blob ws-b" data-shape="star" data-tone="pink" data-rot="18"></i>
   <div class="mark"><canvas class="vk-logo" role="img" aria-label="ΒΙΝΤΕΟ ΚΛΑΜΠ"></canvas><canvas class="aw-logo" role="img" aria-label="Awards 2026"></canvas>
   ${S ? `<p class="by">by ${S.logo ? `<img src="${esc(S.logo)}" alt="${esc(S.name)}">` : `<span class="ph-logo">${esc(S.name)}</span>`}</p>` : ''}</div>
   <div class="pick2">${CATEGORIES.map(k => {
