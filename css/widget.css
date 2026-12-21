@@ -1,0 +1,19 @@
+/* Widget για την αρχική του vinteoklamp.gr: μπαίνει σε iframe πάνω από τα posts, στο πλάτος του grid (1140px) */
+html,body{margin:0;background:transparent}
+#root.wg{min-height:0;background:#000;border-radius:22px;overflow:hidden;isolation:isolate}
+.wg .gl{position:absolute}
+.wg .box{position:relative;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);align-items:center;gap:28px;padding:26px 30px}
+.wg .mark{width:100%;gap:10px}
+.wg .vk-logo{width:min(150px,52%)}
+.wg .aw-logo{width:100%;margin-top:0}
+.wg .by{font-size:12px}
+.wg .pick2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.wg .cat{min-height:360px;--pw:104px;border-radius:16px}
+.wg .cat .go{font-size:14px}
+@media (max-width:560px){.wg .pick2{grid-template-columns:1fr}}
+@media (max-width:760px){
+  .wg .box{grid-template-columns:1fr;padding:24px 18px;gap:18px}
+  .wg .vk-logo{width:min(130px,40%)}.wg .aw-logo{width:min(420px,100%)}
+  .wg .pick2{gap:10px}
+  .wg .cat{min-height:330px;--pw:100px}
+}
