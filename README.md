@@ -10,10 +10,20 @@
 Στατικά αρχεία, χωρίς build, όλες οι διαδρομές σχετικές.
 
 ## Widget στην αρχική
+**Τι κάνει:** κουτί με πλαίσιο στο gradient του brand (για το κατάμαυρο φόντο του site), το ΒΙΝΤΕΟ ΚΛΑΜΠ που κυματίζει, το AWARDS 2026 με το γυαλί, και δύο κάρτες («Ταινία της χρονιάς», «Σειρά της χρονιάς») με ρόδα από αφίσες. Η ετικέτα κάθε κάρτας αλλάζει μόνη της: «Ψήφισε», «Δες πώς πάει» (αφού ψηφίσει ο επισκέπτης), «Σύντομα» (κλειδωμένη), «Νικητές» (έκλεισε). Πατώντας μια κάρτα ανοίγει η σελίδα της κατηγορίας (`PAGE_URL?k=tainia` / `?k=seira`).
+
+**Πώς το βλέπεις:** [demo/home.html](https://stavrosvikas.github.io/vk-awards-2026/demo/home.html), απομίμηση της αρχικής με κατάμαυρο φόντο.
+
+**Βήματα:**
+1. Ανέβασε όλο τον φάκελο στο `https://vinteoklamp.gr/awards-2026/` (ή άλλαξε το `PAGE_URL` στο `js/config.js`).
+2. Βάλε τον κώδικα από κάτω στην αρχική.
+3. Χορηγός: `SPONSOR` στο `js/config.js` (`{ name, logo }`), τότε κάτω από το AWARDS 2026 βγαίνει «by [λογότυπο]». Με `null` δεν βγαίνει τίποτα.
+4. Credit του TMDB για τα εξώφυλλα: εκκρεμεί, μπαίνει από εσένα.
+
 Μπαίνει μέσα στο `main.vk-after-cover`, πριν από το `section.vk-grid`, στο ίδιο πλάτος (1140px):
 ```html
 <iframe src="/awards-2026/widget.html" title="ΒΙΝΤΕΟ ΚΛΑΜΠ Awards 2026" scrolling="no"
-        style="width:100%;border:0;display:block;height:330px;margin-bottom:40px"></iframe>
+        style="width:100%;border:0;display:block;height:420px;margin-bottom:40px"></iframe>
 <script>
 addEventListener('message', e => { if (e.data && e.data.vkAwardsHeight) document.querySelector('iframe[title^="ΒΙΝΤΕΟ ΚΛΑΜΠ Awards"]').style.height = e.data.vkAwardsHeight + 'px'; });
 </script>
