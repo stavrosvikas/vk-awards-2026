@@ -1,7 +1,8 @@
 /* Widget για την αρχική του vinteoklamp.gr: μπαίνει σε iframe πάνω από τα posts, στο πλάτος του grid (1140px) */
 html,body{margin:0;background:transparent}
 html[data-demo] body{padding-top:0}  /* η λωρίδα του μενού DEMO δεν αφορά το widget */
-#root.wg{min-height:0;background:#000;border-radius:22px;overflow:hidden;isolation:isolate}
+/* το site έχει κατάμαυρο φόντο: πλαίσιο γύρω-γύρω στο gradient του brand για να ξεχωρίζει */
+#root.wg{min-height:0;border:4px solid transparent;background:linear-gradient(#000,#000) padding-box,linear-gradient(90deg,#0544BD,#7E2BC5 50%,#F34AA2) border-box;border-radius:22px;overflow:hidden;isolation:isolate}
 .wg .gl{position:absolute}
 .wg .box{position:relative;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);align-items:center;gap:28px;padding:26px 30px}
 .wg .mark{width:100%;gap:10px}
