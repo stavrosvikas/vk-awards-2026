@@ -33,10 +33,9 @@
 @keyframes cue{50%{opacity:.25;transform:translateY(6px)}}
 
 /* ο χορηγός φαίνεται πάντα στην πρώτη οθόνη: τα λογότυπα παίρνουν μέγεθος και από το ύψος */
-.cover .vk-logo{width:min(250px,28vw,var(--h) * .25)}.cover .mark{width:min(1160px,100%,var(--h) * 1.4)}
-/* ο καμβάς του AWARDS έχει κενό γύρω από τα γράμματα: στο κινητό βγαίνει λίγο έξω από το πλάτος για να γεμίζουν τα γράμματα */
-@media (max-width:600px){.cover .aw-logo{width:128%;margin-inline:-14%}.cover .vk-logo{width:min(36vw,var(--h) * .25)}}
-@media (min-width:1001px){.cover .mark{max-width:72vw}} /* να μη φτάνουν τα γράμματα στα κάτω σχήματα */
+/* μπροστά βγαίνει το ΒΙΝΤΕΟ ΚΛΑΜΠ (--v: το πλάτος του), και το AWARDS 2026 από κάτω, λίγο πιο φαρδύ. Ο καμβάς του AWARDS έχει κενό γύρω από τα γράμματα, γι' αυτό το 1.75 */
+.cover{--v:min(380px,52vw,var(--h) * .42)}.cover .vk-logo{width:var(--v)}.cover .aw-logo{width:calc(var(--v) * 1.75);margin-top:0}.cover .mark{width:min(1160px,100%,var(--h) * 1.4)}
+@media (max-width:600px){.cover{--v:min(54vw,var(--h) * .36)}}
 .cover .by{margin-top:clamp(8px,2svh,24px)}.cover .by img{width:min(250px,var(--h) * .28,44vw)}
 /* Τα σχήματα κρατιούνται από τον τίτλο (.mark), όχι από την άκρη της οθόνης: δύο ζευγάρια, δεξιά κι αριστερά.
    Πάνω ζευγάρι (κύμα, κεραυνός) δίπλα στο ΒΙΝΤΕΟ ΚΛΑΜΠ, κάτω ζευγάρι (φλόγα, ελατήριο) δίπλα στον χορηγό. Ποτέ πάνω από τις κάρτες.
