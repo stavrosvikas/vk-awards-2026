@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="../../img/favicon.svg">
+<title>Δοκιμή: widget στην αρχική του vinteoklamp.gr</title>
+<meta name="robots" content="noindex">
+<style>
+/* απομίμηση της αρχικής: φόντο #16171A, grid 1140px. Τα «posts» είναι γκρι κουτιά */
+body{margin:0;background:#000;font-family:system-ui,sans-serif;color:#fff}
+.top{height:70px;background:#000;display:grid;place-items:center;font-weight:800;letter-spacing:.1em;position:sticky;top:0;z-index:9}
+.top img{height:34px}
+.cover{height:52vh;background:linear-gradient(135deg,#2a1840,#0b1a3a);display:grid;place-items:end start;padding:30px;font-size:28px;font-weight:800}
+main{width:min(1140px,100% - 32px);margin:40px auto}
+iframe{width:100%;border:0;display:block;height:330px;margin-bottom:40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
+.grid div{height:380px;border-radius:6px;background:#141416}
+</style>
+</head>
+<body>
+<div class="top"><img src="../../img/logo_white.svg" alt="" style="height:44px"></div>
+<div class="cover">Εξώφυλλο της αρχικής</div>
+<main>
+  <iframe src="../widget.html?demo" title="ΒΙΝΤΕΟ ΚΛΑΜΠ Awards 2026" scrolling="no"></iframe>
+  <div class="grid"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+</main>
+<script>
+// το widget στέλνει το ύψος του: το iframe μεγαλώνει ακριβώς όσο χρειάζεται
+addEventListener('message', e => { if (e.data && e.data.vkAwardsHeight) document.querySelector('iframe').style.height = e.data.vkAwardsHeight + 'px'; });
+</script>
+</body>
+</html>

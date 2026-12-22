@@ -1,0 +1,78 @@
+/* Widget για την αρχική του vinteoklamp.gr: μπαίνει σε iframe πάνω από τα posts, στο πλάτος του grid (1140px) */
+html,body{margin:0;background:transparent}
+html[data-demo] body{padding-top:0}  /* η λωρίδα του μενού DEMO δεν αφορά το widget */
+/* το site έχει κατάμαυρο φόντο: πλαίσιο γύρω-γύρω στο gradient του brand για να ξεχωρίζει */
+/* ροζ αριστερά και μπλε δεξιά, όπως οι κάρτες: ταινία αριστερά, σειρά δεξιά */
+#root.wg{--frame:linear-gradient(90deg,#F34AA2,#BC38B1 28%,#7E2BC5 55%,#0544BD);min-height:0;padding:4px;background:#000;border-radius:22px;overflow:hidden;isolation:isolate}
+#root.wg::before{content:"";position:absolute;inset:0;padding:4px;border-radius:inherit;background:var(--frame);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);z-index:8;pointer-events:none}
+.wg .gl{position:absolute}
+/* όλο το κουτί είναι ένας σύνδεσμος προς την αρχική των Awards */
+.wg .box{position:relative;display:grid;grid-template:"mark pick" auto "cta pick" auto / minmax(0,.8fr) minmax(0,1.4fr);gap:20px 28px;padding:26px 30px;color:inherit;text-decoration:none}
+.wg .mark{grid-area:mark;align-self:end}.wg .box>.cta{grid-area:cta;align-self:start;justify-self:center}.wg .pick2{grid-area:pick}
+.wg .mark{width:100%;gap:10px}
+/* μεγάλα, ογκώδη σχήματα που κόβονται στις άκρες του widget, δίπλα στο ΒΙΝΤΕΟ ΚΛΑΜΠ (όχι μικρά σκόρπια).
+   Η φλόγα μεγάλη αριστερά, ο κεραυνός μικρότερος δεξιά, και οι δύο ολόκληροι και μακριά από τα γράμματα */
+.wg .ws-a{width:min(168px,14.6vw);left:-20px;top:62px}
+.wg .ws-b{width:min(150px,13vw);left:calc((100% - 60px) * .357 - min(150px,13vw) * .62);top:44px}
+.wg .vk-logo{width:min(210px,72%)}
+.wg .aw-logo{width:80%;margin-top:0}
+.wg .by{font-size:13px;margin:8px 0 0;gap:9px}.wg .by img{width:148px}
+.wg .has-by .vk-logo{width:min(158px,56%)}.wg .has-by .aw-logo{width:min(230px,68%)}
+.wg>#app{position:static}
+.wg .has-by .cat{--pw:112px}
+.wg .pick2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.wg .cat{min-height:376px;--pw:104px;border-radius:16px}
+.wg .cat::after{border-width:3px}  /* πιο λεπτό περίγραμμα στο widget */
+/* ένα περιθώριο (--in) γύρω από τον τίτλο */
+.wg .cat{--in:18px;--bs:min(230px,20vw);padding:var(--in) var(--in) 0}
+.wg .cat .head{margin:0}
+.wg .cat .head .l1{margin-top:.05em}
+/* το σχήμα ξεπροβάλλει πίσω από τις αφίσες, κάτω από τον τίτλο: δεν ακουμπάει τα γράμματα */
+.wg .cat>.blob{width:var(--bs)!important;left:calc(50% - var(--bs) / 2)!important;top:calc(100% - var(--pw) * 1.75 - var(--bs) * .5 + var(--dy))!important;--dy:calc(var(--bs) * .2)}
+.wg .cat.tone-blue>.blob{--dy:calc(var(--bs) * .28)}
+/* η ρόδα έχει λίγο μικρότερη ακτίνα, για να φαίνεται πιο πολύ το τόξο */
+.wg .cat .wheel-box{margin:auto calc(var(--in) * -1) 0}
+.wg .cat .wheel{--R:calc(var(--pw) * .66 * var(--n) / 6.2832)}
+/* το ένα κουμπί: συνέχεια του gradient του πλαισίου (--gw, --gx από το widget.js), και το ίδιο βελάκι με το «πίσω» των κατηγοριών, γυρισμένο δεξιά */
+.wg .cta{--bh:56px;position:relative;z-index:5;box-sizing:border-box;width:min(250px,86%);height:var(--bh);padding:0 6px 0 20px;border-radius:14px;display:flex;align-items:center;justify-content:space-between;color:#fff;background:var(--frame) var(--gx,0) 0/var(--gw,100%) 100% no-repeat;transition:filter .25s,transform .2s}
+.wg .cta b{font:800 26px/1 HN;font-variation-settings:'wdth' 440;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;text-box:trim-both cap alphabetic}
+.wg .cta i{position:relative;flex:none;width:44px;height:44px;border-radius:9px;background:rgba(0,0,0,.35);overflow:hidden}
+.wg .cta svg{position:absolute;inset:0;margin:auto;width:20px;height:20px;transition:transform .4s cubic-bezier(.3,.9,.3,1)}
+.wg .cta svg+svg{transform:translateX(-200%)}
+.wg .cta.seen::before{content:"";position:absolute;inset:2px;border-radius:12px;background:#0b0710}.wg .cta.seen b{position:relative}.wg .cta.seen i{background:rgba(255,255,255,.12)}   /* έχει ψηφίσει παντού: μόνο περίγραμμα */
+.wg .cta.off{background:#1c1c20;color:#a9a9b3}   /* δεν έχει ανοίξει */
+.wg .cta.seen b,.wg .cta.off b{font-variation-settings:'wdth' 340}
+/* πέρασμα ποντικιού οπουδήποτε στο widget: το βέλος φεύγει δεξιά και μπαίνει καινούριο από αριστερά */
+@media (hover:hover){
+  .wg .box:hover .cta:not(.off){filter:brightness(1.1)}
+  .wg .box:hover .cta svg:first-child:not(:only-child){transform:translateX(200%)}.wg .box:hover .cta svg+svg{transform:none}
+}
+.wg .box:active .cta{transform:scale(.96)}
+.wg .box:focus-visible{outline:3px solid #fff;outline-offset:-8px;border-radius:18px}
+/* στενό desktop και tablet: λίγο μικρότερο λογότυπο, για να μένει ο κεραυνός έξω από τα γράμματα */
+@media (min-width:761px) and (max-width:960px){
+  .wg .has-by .vk-logo{width:44%}
+  .wg .ws-b{width:11.5vw;left:calc((100% - 60px) * .357 - 11.5vw * .42)}
+}
+@media (max-width:760px){
+  .wg .box{grid-template:"mark" auto "pick" auto "cta" auto / minmax(0,1fr);padding:24px 18px 18px;gap:18px}
+  .wg .box>.cta{width:100%}.wg .cat{--bs:230px}
+  .wg .vk-logo{width:min(170px,50%)}.wg .aw-logo{width:min(320px,78%)}
+  .wg .has-by .vk-logo{width:min(140px,40%)}.wg .has-by .aw-logo{width:min(250px,64%)}
+  .wg .pick2{gap:10px}
+  .wg .ws-a{width:250px;left:-26px;top:36px}.wg .ws-b{width:160px;left:auto;right:44px;top:62px}
+}
+/* κινητό: οι δύο κάρτες δίπλα-δίπλα, να φαίνεται όλο το widget με μια ματιά */
+@media (max-width:560px){
+  .wg .box{padding:18px 12px 12px;gap:12px}
+  .wg .vk-logo{width:min(140px,42%)}.wg .aw-logo{width:min(240px,70%)}
+  .wg .has-by .vk-logo{width:104px}.wg .has-by .aw-logo{width:180px}.wg .has-by .mark{gap:7px}.wg .by{font-size:12px;gap:7px;margin-top:4px}.wg .by img{width:118px}
+  .wg .ws-a{width:132px;left:-20px;top:46px}.wg .ws-b{width:104px;right:10px;top:52px}
+  .wg .pick2{gap:8px}
+  .wg .cat,.wg .has-by .cat{min-height:236px;--pw:66px;--in:12px;--bs:128px;border-radius:16px}
+  .wg .cat .head .l2{font-variation-settings:'wght' 500,'wdth' 700;margin-top:.14em}
+  .wg .cta{--bh:52px;padding-left:18px}
+}
+
+#root.wg.sparking::before{opacity:0}  /* όσο περνάει το ρεύμα, το πλαίσιο το ζωγραφίζει το strokes.js */
+.wg>.spark{z-index:8}

@@ -7,6 +7,8 @@
 - **Widget αρχικής:** `widget.html`.
 - Περιεχόμενο, χορηγός, URL σελίδας: `js/config.js`.
 
+**Version 2, με χορηγό το Φυσικό Αέριο:** φάκελος `v2/`, demo στο [v2/demo/](https://stavrosvikas.github.io/vk-awards-2026/v2/demo/), οδηγίες στο [v2/README.md](v2/README.md). Η έκδοση χωρίς χορηγό μένει όπως είναι.
+
 Στατικά αρχεία, χωρίς build, όλες οι διαδρομές σχετικές.
 
 ## Widget στην αρχική
