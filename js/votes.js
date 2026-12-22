@@ -6,17 +6,18 @@ const YEAR = 31536000;
 export const load = () => impl.load();                    // κατάσταση όλων των κατηγοριών
 export const status = slug => impl.status(slug);          // 'locked' | 'open' | 'closed'
 export const counts = (slug, n) => impl.counts(slug, n);  // ψήφοι ανά υποψήφιο. Μόνο αφού ψηφίσεις ή όταν κλείσει
-export const order = (slug, n) => impl.order(slug, n);    // σειρά κατάταξης χωρίς νούμερα, για όποιον δεν έχει ψηφίσει
 
 export function myVote(slug) {
   const m = document.cookie.match(new RegExp('(?:^|; )' + KEY + slug + '=(\\d+)'));
   return m ? +m[1] : null;
 }
-// πρώτη επίσκεψη = αλφαβητική σειρά. Από τη δεύτερη και μετά, σειρά με βάση τις ψήφους
-export function firstVisit(slug) {
-  const k = KEY + 'seen_' + slug;
-  try { if (localStorage.getItem(k)) return false; localStorage.setItem(k, '1'); } catch {}
-  return true;
+// σειρά της λίστας για όποιον δεν έχει ψηφίσει: πρώτα όσες έχουν ψήφους, από κάτω οι υπόλοιπες στην αρχική σειρά (start).
+// Σε ισοψηφία αποφασίζει πάλι η αρχική σειρά. voted = υπάρχει έστω μία ψήφος
+export async function ranking(k) {
+  const groups = status(k.slug) === 'open' ? await impl.order(k.slug, k.nominees.length) : [];
+  const pos = new Map(k.start.map((id, i) => [id, i])), top = groups.flatMap(g => [g].flat().filter(id => pos.has(id)).sort((a, b) => pos.get(a) - pos.get(b)));
+  const ids = [...new Set([...top, ...k.start])];
+  return { list: ids.map(id => k.nominees[id]), voted: top.length > 0 };
 }
 // το cookie μπαίνει μόνο αφού ο server δεχτεί την ψήφο
 export async function cast(slug, id, n) {

@@ -16,8 +16,22 @@ export function wheel(k) {
 const caps = s => s.normalize('NFD').replace(/[\u0301\u0308]/g, '').normalize('NFC').toUpperCase();
 export const head = k => { const [w, ...r] = caps(k.title).split(' '); return `<h2 class="head hn"><span class="l1" data-fit>${w}</span><span class="l2" data-fit>${r.join(' ')}</span></h2>`; };
 // κάθε γραμμή με data-fit παίρνει μέγεθος ώστε να γεμίζει ακριβώς το πλάτος του γονιού της
-export function fit(scope) {
-  const run = () => scope.querySelectorAll('[data-fit]').forEach(e => { e.style.fontSize = '100px'; const w = e.parentElement.clientWidth, m = e.scrollWidth; if (m) e.style.fontSize = (100 * w / m).toFixed(2) + 'px'; });
+// even: οι πρώτες λέξεις («ΤΑΙΝΙΑ», «ΣΕΙΡΑ») παίρνουν το ίδιο ύψος και γεμίζουν το πλάτος ανοίγοντας τον άξονα wdth, για να πατάνε στην ίδια ευθεία
+export function fit(scope, even = false) {
+  const one = e => { e.style.fontSize = '100px'; const w = e.parentElement.clientWidth, m = e.scrollWidth; if (m) e.style.fontSize = (100 * w / m).toFixed(2) + 'px'; return 100 * w / m; };
+  const run = () => {
+    const L = [...scope.querySelectorAll('.l1[data-fit]')];
+    if (even) L.forEach(e => e.style.fontVariationSettings = '');
+    scope.querySelectorAll('[data-fit]').forEach(one);
+    if (!even || L.length < 2) return;
+    const s = Math.min(...L.map(e => parseFloat(e.style.fontSize)));
+    for (const e of L) {
+      if (parseFloat(e.style.fontSize) - s < .5) continue;
+      let a = 700, b = 1000;
+      for (let i = 0; i < 9; i++) { const m = (a + b) / 2; e.style.fontVariationSettings = `'wght' 900,'wdth' ${m}`; e.style.fontSize = '100px'; e.scrollWidth * s / 100 > e.parentElement.clientWidth ? b = m : a = m; }
+      e.style.fontVariationSettings = `'wght' 900,'wdth' ${a}`; e.style.fontSize = s + 'px';
+    }
+  };
   document.fonts.ready.then(run); new ResizeObserver(run).observe(scope);
 }
 // το μεγάλο shape μέσα στην κάρτα (φαίνεται γιατί η κάρτα είναι διάφανη)

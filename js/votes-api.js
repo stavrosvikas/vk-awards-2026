@@ -11,9 +11,9 @@ export async function counts(slug, n) {
   if (state[slug]?.counts) return state[slug].counts;
   try { return (await get('results?k=' + encodeURIComponent(slug))).counts; } catch { return Array(n).fill(0); }
 }
-// μόνο η σειρά, ποτέ νούμερα: όποιος δεν έχει ψηφίσει δεν πρέπει να βλέπει ψήφους ούτε στο network
-export async function order(slug, n) {
-  try { return (await get('order?k=' + encodeURIComponent(slug))).order; } catch { return [...Array(n).keys()]; }
+// όσες έχουν ψήφους, σε ομάδες με ίσες ψήφους. Μόνο η σειρά, ποτέ νούμερα: όποιος δεν έχει ψηφίσει δεν πρέπει να βλέπει ψήφους ούτε στο network
+export async function order(slug) {
+  try { return (await get('order?k=' + encodeURIComponent(slug))).order || []; } catch { return []; }
 }
 export async function vote(slug, id) {
   const r = await fetch(API + 'vote', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ k: slug, id }) });

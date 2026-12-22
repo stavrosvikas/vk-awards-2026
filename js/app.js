@@ -22,7 +22,6 @@ const ICON = {
 };
 import { poster, wheel, head, fit, inner } from './app-poster.js';
 export { poster };
-const byName = (a, b) => a.title.localeCompare(b.title, 'en', { sensitivity: 'base', numeric: true });
 
 // ---------- εξώφυλλο ----------
 function home() {
@@ -59,10 +58,9 @@ let barTick;
 async function category(k) {
   document.title = `${k.title} · ΒΙΝΤΕΟ ΚΛΑΜΠ Awards 2026`;
   root.className = 'tone-' + k.tone; setSb(k.tone === 'pink' ? '#F34AA2' : '#2f6bff');
-  const n = k.nominees.length, st = V.status(k.slug), mine = V.myVote(k.slug), first = V.firstVisit(k.slug);
+  const n = k.nominees.length, st = V.status(k.slug), mine = V.myVote(k.slug);
   const show = st === 'closed' || mine !== null;
-  let list = [...k.nominees].sort(byName), orderNote = 'Αλφαβητική σειρά';
-  if (!show && !first) { const o = await V.order(k.slug, n); list = o.map(i => k.nominees[i]).filter(Boolean); orderNote = 'Σειρά με βάση τις ψήφους μέχρι τώρα'; }
+  const { list, voted } = await V.ranking(k);
   app.innerHTML = `
   <header class="bar"><div class="wrap"><div class="frame"><div class="in">
     <a class="back" href="./" aria-label="Πίσω στα Awards">${ICON.back}</a>
@@ -76,7 +74,7 @@ async function category(k) {
   </div><h1 class="band hn">${esc(caps(k.title))}</h1>
   </div></div></header>
   <div class="wrap">
-    <div class="info"><span><b>${n}</b> υποψήφιες. Διάλεξε μία.</span><span class="ord"><i></i>${show ? 'Κατάταξη με ψήφους' : orderNote}</span></div>
+    <div class="info"><span><b>${n}</b> υποψήφιες. Διάλεξε μία.</span>${show || voted ? `<span class="ord"><i></i>${show ? 'Κατάταξη με ψήφους' : 'Σειρά με βάση τις ψήφους μέχρι τώρα'}</span>` : ''}</div>
     <div class="msgbox"></div>
     <div class="minebox" hidden></div>
     <ol class="list ${show ? 'res' : ''}" aria-label="Υποψήφιες">${list.map(x => `

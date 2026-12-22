@@ -4,7 +4,9 @@ html[data-demo] body{padding-top:0}  /* η λωρίδα του μενού DEMO �
 /* το site έχει κατάμαυρο φόντο: πλαίσιο γύρω-γύρω στο gradient του brand για να ξεχωρίζει */
 #root.wg{min-height:0;border:4px solid transparent;background:linear-gradient(#000,#000) padding-box,linear-gradient(90deg,#0544BD,#7E2BC5 50%,#F34AA2) border-box;border-radius:22px;overflow:hidden;isolation:isolate}
 .wg .gl{position:absolute}
-.wg .box{position:relative;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);align-items:center;gap:28px;padding:26px 30px}
+/* όλο το κουτί είναι ένας σύνδεσμος προς την αρχική των Awards */
+.wg .box{position:relative;display:grid;grid-template:"mark pick" auto "cta pick" auto / minmax(0,.8fr) minmax(0,1.4fr);gap:20px 28px;padding:26px 30px;color:inherit;text-decoration:none}
+.wg .mark{grid-area:mark;align-self:end}.wg .box>.cta{grid-area:cta;align-self:start;justify-self:center}.wg .pick2{grid-area:pick}
 .wg .mark{width:100%;gap:10px}
 /* μεγάλα, ογκώδη σχήματα που κόβονται στις άκρες του widget, δίπλα στο ΒΙΝΤΕΟ ΚΛΑΜΠ (όχι μικρά σκόρπια) */
 .wg .ws-a{width:min(230px,21vw);left:-125px;top:-70px}
@@ -13,14 +15,48 @@ html[data-demo] body{padding-top:0}  /* η λωρίδα του μενού DEMO �
 .wg .aw-logo{width:80%;margin-top:0}
 .wg .by{font-size:12px}
 .wg .pick2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.wg .cat{min-height:360px;--pw:104px;border-radius:16px}
+.wg .cat{min-height:376px;--pw:104px;border-radius:16px}
 .wg .cat::after{border-width:3px}  /* πιο λεπτό περίγραμμα στο widget */
-.wg .cat .go{font-size:14px}
-@media (max-width:560px){.wg .pick2{grid-template-columns:1fr}}
+/* ένα περιθώριο (--in) γύρω από τον τίτλο */
+.wg .cat{--in:18px;--bs:min(230px,20vw);padding:var(--in) var(--in) 0}
+.wg .cat .head{margin:0}
+.wg .cat .head .l1{margin-top:.05em}
+/* το σχήμα ξεπροβάλλει πίσω από τις αφίσες, κάτω από τον τίτλο: δεν ακουμπάει τα γράμματα */
+.wg .cat>.blob{width:var(--bs)!important;left:calc(50% - var(--bs) / 2)!important;top:calc(100% - var(--pw) * 1.75 - var(--bs) * .5 + var(--dy))!important;--dy:calc(var(--bs) * .2)}
+.wg .cat.tone-blue>.blob{--dy:calc(var(--bs) * .28)}
+/* η ρόδα έχει λίγο μικρότερη ακτίνα, για να φαίνεται πιο πολύ το τόξο */
+.wg .cat .wheel-box{margin:auto calc(var(--in) * -1) 0}
+.wg .cat .wheel{--R:calc(var(--pw) * .66 * var(--n) / 6.2832)}
+/* το ένα κουμπί: κείμενο αριστερά, εικονίδιο σε τετραγωνάκι δεξιά (ίδιες γωνίες με τις κάρτες και τις αφίσες), στο gradient του brand γιατί αφορά και τις δύο κατηγορίες */
+.wg .cta{--bh:58px;--p:6px;--ic:#7E2BC5;position:relative;z-index:5;box-sizing:border-box;width:min(250px,86%);height:var(--bh);padding:0 var(--p) 0 20px;border-radius:14px;display:flex;align-items:center;justify-content:space-between;color:#fff;background:linear-gradient(90deg,#0544BD,#7E2BC5 50%,#F34AA2);transition:filter .25s,transform .2s}
+.wg .cta b{font:800 26px/1 HN;font-variation-settings:'wdth' 440;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;text-box:trim-both cap alphabetic}
+.wg .cta i{position:relative;flex:none;width:calc(var(--bh) - var(--p) * 2);height:calc(var(--bh) - var(--p) * 2);border-radius:9px;background:#fff;color:var(--ic);overflow:hidden}
+.wg .cta svg{position:absolute;inset:0;margin:auto;width:54%;height:54%;transition:transform .4s cubic-bezier(.3,.9,.3,1)}
+.wg .cta svg+svg{transform:translateX(-200%)}
+.wg .cta.seen{border:2px solid transparent;--p:4px;background:linear-gradient(#000,#000) padding-box,linear-gradient(90deg,#0544BD,#7E2BC5 50%,#F34AA2) border-box}   /* έχει ψηφίσει παντού: μόνο περίγραμμα */
+.wg .cta.off{background:#1c1c20;color:#a9a9b3}.wg .cta.off i{background:#2c2c33;color:#a9a9b3}   /* δεν έχει ανοίξει */
+.wg .cta.seen b,.wg .cta.off b{font-variation-settings:'wdth' 340}
+/* πέρασμα ποντικιού οπουδήποτε στο widget: το βέλος φεύγει δεξιά και μπαίνει καινούριο από αριστερά */
+@media (hover:hover){
+  .wg .box:hover .cta:not(.off){filter:brightness(1.14)}
+  .wg .box:hover .cta svg:first-child:not(:only-child){transform:translateX(200%)}.wg .box:hover .cta svg+svg{transform:none}
+}
+.wg .box:active .cta{transform:scale(.96)}
+.wg .box:focus-visible{outline:3px solid #fff;outline-offset:-8px;border-radius:18px}
 @media (max-width:760px){
-  .wg .box{grid-template-columns:1fr;padding:24px 18px;gap:18px}
+  .wg .box{grid-template:"mark" auto "pick" auto "cta" auto / minmax(0,1fr);padding:24px 18px 18px;gap:18px}
+  .wg .box>.cta{width:100%}.wg .cat{--bs:230px}
   .wg .vk-logo{width:min(170px,50%)}.wg .aw-logo{width:min(320px,78%)}
   .wg .pick2{gap:10px}
   .wg .ws-a{width:170px;left:-112px;top:-50px}.wg .ws-b{width:150px;left:auto;right:-60px;bottom:auto;top:40px}
-  .wg .cat{min-height:330px;--pw:100px}
+}
+/* κινητό: οι δύο κάρτες δίπλα-δίπλα, να φαίνεται όλο το widget με μια ματιά */
+@media (max-width:560px){
+  .wg .box{padding:18px 12px 12px;gap:12px}
+  .wg .vk-logo{width:min(140px,42%)}.wg .aw-logo{width:min(240px,70%)}
+  .wg .ws-a{width:150px;left:-92px;top:-46px}.wg .ws-b{width:130px;right:-52px;top:26px}
+  .wg .pick2{gap:8px}
+  .wg .cat{min-height:236px;--pw:66px;--in:12px;--bs:128px;border-radius:16px}
+  .wg .cat .head .l2{font-variation-settings:'wght' 500,'wdth' 700;margin-top:.14em}
+  .wg .cta{--bh:52px;padding-left:18px}
 }
