@@ -85,5 +85,13 @@ html[data-demo] body{padding-top:0}  /* η λωρίδα του μενού DEMO �
   .wg .cta{--bh:52px;padding-left:18px}
 }
 
+/* χωρίς χορηγό: μεγαλύτερο ΒΙΝΤΕΟ ΚΛΑΜΠ, αλλά όσο χωράει ανάμεσα στο αστέρι και στον κεραυνό */
+.wg .no-by .vk-logo{width:min(172px,56%)}.wg .no-by .aw-logo{width:min(262px,76%)}
+@media (min-width:761px){.wg .no-by .mark{align-content:center;gap:14px}.wg .no-by .vk-logo{width:min(200px,54%)}.wg .no-by .aw-logo{width:min(330px,90%)}
+  .wg .no-by .ws-b{width:min(120px,9.6vw);left:calc((100% - 60px) * .357 - min(120px,9.6vw) * .42)}}
+.wg .no-by .ws-a{width:min(118px,10.4vw);left:-16px;top:170px}
+@media (max-width:760px){.wg .no-by .vk-logo{width:min(170px,44%)}.wg .no-by .aw-logo{width:min(290px,74%)}.wg .no-by .ws-a{width:170px;left:10px;top:120px}}
+@media (max-width:560px){.wg .no-by .vk-logo{width:min(134px,36%)}.wg .no-by .aw-logo{width:min(216px,62%)}.wg .no-by .ws-a{width:96px;left:-8px;top:78px}.wg .no-by .ws-b{width:92px;right:0;top:26px}}
+
 #root.wg.sparking::before{opacity:0}  /* όσο περνάει το ρεύμα, το πλαίσιο το ζωγραφίζει το strokes.js */
 .wg>.spark{z-index:8}

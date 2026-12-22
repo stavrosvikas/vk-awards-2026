@@ -92,7 +92,8 @@ footer img{height:72px}footer nav{display:flex;flex-wrap:wrap;justify-content:ce
 <header class="top"><i class="burger"></i><img src="../img/logo_line.svg" alt="ΒΙΝΤΕΟ ΚΛΑΜΠ"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></header>
 <div class="cover"><picture><source media="(orientation:portrait)" srcset="posts/cover-vertical.jpg"><img src="posts/cover.jpg" alt=""></picture><div class="body"><span class="k">FOOD PORN</span><h2>Γιατί δεν χορταίνουμε να βλέπουμε φαγητό στην οθόνη</h2><span class="meta">THE NERDSTREAM</span></div></div>
 <main>
-  <iframe id="awards" src="../widget.html?demo" title="ΒΙΝΤΕΟ ΚΛΑΜΠ Awards 2026" scrolling="no"></iframe>
+  <iframe id="awards" title="ΒΙΝΤΕΟ ΚΛΑΜΠ Awards 2026" scrolling="no"></iframe>
+  <script>document.getElementById("awards").src = "../widget.html?demo" + (new URLSearchParams(location.search).has("xoris-xorigo") ? "&xoris-xorigo" : "");</script>
   <div class="view" role="group" aria-label="Προβολή">
     <button class="on" aria-label="Πλέγμα" aria-pressed="true"><svg viewBox="0 0 20 20" width="20" height="20"><path d="M1 1h8v8H1zM11 1h8v8h-8zM1 11h8v8H1zM11 11h8v8h-8z"/></svg></button>
     <button aria-label="Λίστα" aria-pressed="false"><svg viewBox="0 0 20 20" width="20" height="20"><path d="M1 2h5v4H1zM8 2h11v4H8zM1 8h5v4H1zM8 8h11v4H8zM1 14h5v4H1zM8 14h11v4H8z"/></svg></button>

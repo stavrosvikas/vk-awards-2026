@@ -62,6 +62,14 @@
   .c-coil{width:29vw;right:calc(var(--e) - 7vw);bottom:-4vw}
 }
 
+/* χωρίς χορηγό: ο τίτλος παίρνει τον χώρο του «Powered by» και μένει στη μέση, και στη θέση της φλόγας μπαίνει αστέρι.
+   Το .mark είναι πιο χαμηλό, οπότε τα σχήματα ανοίγουν προς τα έξω για να μένουν στις ίδιες θέσεις της οθόνης */
+.c-star{--g:calc((100vw - min(820px,var(--h) * .9)) / 2);--s:min(clamp(190px,20vw,300px),var(--h) * .38);width:var(--s);left:calc(var(--e) + var(--g) * .5 - var(--s) * .5);bottom:-15%}
+.no-by{--v:min(450px,58vw,var(--h) * .5)}
+.no-by .c-wave{top:-17%}.no-by .c-bolt{top:-18%}.no-by .c-coil{bottom:-7%}
+@media (max-width:1000px) and (orientation:portrait){.c-star{width:21vw;left:calc(var(--e) + 1vw);bottom:-17%}.no-by .c-wave{top:-4%}.no-by .c-bolt{top:-8%}.no-by .c-coil{width:17vw;right:calc(var(--e) + 3vw);bottom:-16%}}
+@media (max-width:600px){.no-by{--v:min(60vw,var(--h) * .4)}.c-star{width:30vw;left:calc(var(--e) - 5vw);bottom:-33vw}.no-by .c-wave{top:-32vw}.no-by .c-bolt{top:-39vw}.no-by .c-coil{bottom:-31vw}}
+
 /* κάρτες κατηγοριών */
 .cats{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2.4vw,28px);padding:20px 0 90px}
 /* κάρτα κατηγορίας, όπως στα Luben Awards: διάφανη με περίγραμμα στο χρώμα της, φαίνεται το shape από πίσω */

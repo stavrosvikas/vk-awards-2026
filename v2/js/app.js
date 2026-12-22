@@ -33,11 +33,11 @@ function home() {
   document.title = 'ΒΙΝΤΕΟ ΚΛΑΜΠ Awards 2026';
   const S = sponsor(), by = S ? `<p class="by"><span>Powered by</span>${S.logo ? `<img ${S.size ? `width="${S.size[0]}" height="${S.size[1]}"` : ''} src="${esc(S.logo)}" alt="${esc(S.name)}">` : `<span class="ph-logo">${esc(S.name)}</span>`}</p>` : '';
   app.innerHTML = `
-  <section class="cover">
+  <section class="cover ${S ? '' : 'no-by'}">
     <div class="mark">
       <i class="blob c-wave" data-shape="wave3" data-tone="violet" data-rot="-18"></i>
       <i class="blob c-bolt" data-shape="bolt" data-tone="blue" data-rot="-6"></i>
-      <i class="blob c-flame" data-shape="flame" data-tone="pink" data-rot="4"></i>
+      ${S ? '<i class="blob c-flame" data-shape="flame" data-tone="pink" data-rot="4"></i>' : '<i class="blob c-star" data-shape="star" data-tone="pink" data-rot="-10" data-face></i>'}
       <i class="blob c-coil" data-shape="coil" data-tone="violet" data-rot="-30"></i>
       <h1 style="margin:0;width:100%;display:grid;justify-items:center"><canvas class="vk-logo" role="img" aria-label="ΒΙΝΤΕΟ ΚΛΑΜΠ"></canvas><canvas class="aw-logo" role="img" aria-label="Awards 2026"></canvas></h1>
       ${by}
@@ -138,7 +138,7 @@ async function category(k) {
     if (sel === null) return; const b = e.currentTarget; b.disabled = true;
     try {
       const c = await V.cast(k.slug, sel, n), r = b.getBoundingClientRect();
-      burst(r.left + r.width / 2, r.top, k.tone); fire();
+      burst(r.left + r.width / 2, r.top, k.tone, 44, sponsor() ? 'flame' : 'star'); fire();
       vote.classList.remove('on'); input.value = ''; input.dispatchEvent(new Event('input'));
       reveal(k, ol, c, sel, true);
       msg(''); after();

@@ -11,8 +11,9 @@ import { wheel, head, fit, inner } from './app-poster.js';
 
 const app = document.getElementById('app'), esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const demo = new URLSearchParams(location.search).has('demo');
-const href = demo ? 'demo/' : PAGE_URL; // στο demo ανοίγει τη σελίδα δοκιμής
-const S = demo && localStorage.getItem('vk_awards_26_sponsor2') === '0' ? null : SPONSOR;
+const plain = demo && new URLSearchParams(location.search).has('xoris-xorigo'); // το demo χωρίς χορηγό
+const href = demo ? 'demo/' + (plain ? '?xoris-xorigo' : '') : PAGE_URL; // στο demo ανοίγει τη σελίδα δοκιμής
+const S = plain ? null : SPONSOR;
 const byName = (a, b) => a.title.localeCompare(b.title, 'en', { sensitivity: 'base', numeric: true });
 // εικονίδια του κουμπιού: βέλος (ψήφισε, νικητές), μπάρες (δες πώς πάει), λουκέτο (σύντομα)
 const svg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
@@ -21,8 +22,8 @@ await V.load();
 // ένα κοινό κουμπί: όσο μένει έστω μία κατηγορία να ψηφίσεις γράφει «Ψήφισε»
 const has = f => CATEGORIES.some(k => f(V.status(k.slug), V.myVote(k.slug)));
 const [label, icon, cls] = has((s, m) => s === 'open' && m === null) ? ['Ψήφισε', ARROW + ARROW, ''] : has(s => s === 'open') ? ['Δες πώς πάει', BARS, 'seen'] : has(s => s === 'closed') ? ['Νικητές', ARROW + ARROW, ''] : ['Σύντομα', LOCK, 'off'];
-app.innerHTML = `<a class="box ${S ? 'has-by' : ''}" href="${esc(href)}" target="_top">
-  <i class="blob ws-a" data-shape="flame" data-tone="pink" data-rot="8"></i>
+app.innerHTML = `<a class="box ${S ? 'has-by' : 'no-by'}" href="${esc(href)}" target="_top">
+  <i class="blob ws-a" data-shape="${S ? 'flame' : 'star'}" data-tone="pink" data-rot="${S ? 8 : -12}" ${S ? '' : 'data-face'}></i>
   <i class="blob ws-b" data-shape="bolt" data-tone="blue" data-rot="-8"></i>
   <div class="mark"><canvas class="vk-logo" role="img" aria-label="ΒΙΝΤΕΟ ΚΛΑΜΠ"></canvas><canvas class="aw-logo" role="img" aria-label="Awards 2026"></canvas>
   ${S ? `<p class="by"><span>Powered by</span>${S.logo ? `<img ${S.size ? `width="${S.size[0]}" height="${S.size[1]}"` : ''} src="${esc(S.logo)}" alt="${esc(S.name)}">` : `<span class="ph-logo">${esc(S.name)}</span>`}</p>` : ''}</div>

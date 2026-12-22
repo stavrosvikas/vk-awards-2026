@@ -107,8 +107,8 @@ class Layer {
       gl.useProgram(this.pr);
       gl.bindBuffer(gl.ARRAY_BUFFER, m.p); gl.vertexAttribPointer(0, 3, gl.SHORT, true, 0, 0);
       gl.bindBuffer(gl.ARRAY_BUFFER, m.q); gl.vertexAttribPointer(1, 3, gl.BYTE, true, 4, 0); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.i);
-      const s = b.seed, spin = b.shape === 'ball' || b.shape === 'star', fire = b.shape === 'flame', bolt = b.shape === 'bolt', calm = fire ? .45 : bolt ? .3 : 1; // το σχήμα δεν γυρίζει ποτέ τόσο που να μη διαβάζεται
-      const rx = spin ? t * .25 + s : calm * (.45 * Math.sin(t * .41 + s) + b.ty), ry = spin ? t * .33 + s * 2 : (fire ? .7 : bolt ? .4 : 1) * (.7 * Math.sin(t * .32 + s * 1.7) + b.tx), rz = b.rot + calm * (.2 * Math.sin(t * .25 + s) + b.spin * calm);
+      const s = b.seed, spin = !b.face && (b.shape === 'ball' || b.shape === 'star'), fire = b.shape === 'flame', bolt = b.shape === 'bolt', calm = fire ? .45 : bolt ? .3 : b.face ? .5 : 1; // το σχήμα δεν γυρίζει ποτέ τόσο που να μη διαβάζεται
+      const rx = spin ? t * .25 + s : calm * (.45 * Math.sin(t * .41 + s) + b.ty), ry = spin ? t * .33 + s * 2 : (fire || b.face ? .7 : bolt ? .4 : 1) * (.7 * Math.sin(t * .32 + s * 1.7) + b.tx), rz = b.rot + calm * (.2 * Math.sin(t * .25 + s) + b.spin * calm);
       gl.uniform1f(this.u.E, fire && !still ? .07 : 0); gl.uniform1f(this.u.W, kind ?? 6); gl.uniform4fv(this.u.F, bt.F); if (live) gl.uniform4fv(this.u.H, bt.H); else gl.uniform4f(this.u.H, 0, 0, 0, 0);
       const [cx, sx, cy, sy, cz, sz] = [Math.cos(rx), Math.sin(rx), Math.cos(ry), Math.sin(ry), Math.cos(rz), Math.sin(rz)];
       gl.uniformMatrix3fv(this.u.R, false, [cz * cy, sz * cy, -sy, cz * sy * sx - sz * cx, sz * sy * sx + cz * cx, cy * sx, cz * sy * cx + sz * sx, sz * sy * cx - cz * sx, cy * cx]);
@@ -127,12 +127,12 @@ class Layer {
 }
 let back, front, els = [], parts = [], ptr = [0, 0], cur = [0, 0], last = 0, clock = 0, lastY = 0, speed = 0, root = document;
 export function scan() {
-  els = [...root.querySelectorAll('.blob')].map((e, i) => ({ e, shape: e.dataset.shape, tone: e.dataset.tone, layer: e.dataset.layer || 'back', rot: (+e.dataset.rot || 0) * Math.PI / 180, clip: e.dataset.clip ? e.closest(e.dataset.clip) : null, mask: e.dataset.mask ? e.closest(e.dataset.mask) : null, seed: i * 1.37 + 1, born: performance.now() + i * 70 }));
+  els = [...root.querySelectorAll('.blob')].map((e, i) => ({ e, shape: e.dataset.shape, tone: e.dataset.tone, layer: e.dataset.layer || 'back', face: 'face' in e.dataset, /* data-face: μένει στραμμένο προς εμάς, δεν γυρνάει γύρω γύρω */ rot: (+e.dataset.rot || 0) * Math.PI / 180, clip: e.dataset.clip ? e.closest(e.dataset.clip) : null, mask: e.dataset.mask ? e.closest(e.dataset.mask) : null, seed: i * 1.37 + 1, born: performance.now() + i * 70 }));
 }
 // έκρηξη από σφαίρες και αστεράκια τη στιγμή της ψήφου
-export function burst(x, y, tone, size = 44) {
+export function burst(x, y, tone, size = 44, spark = 'flame') { // spark: φλογίτσες, ή αστεράκια όταν δεν υπάρχει χορηγός
   if (still) return;
-  for (let i = 0; i < 18; i++) { const a = -Math.PI / 2 + (Math.random() - .5) * 2.6, v = 420 + Math.random() * 640; parts.push({ shape: i % 4 ? 'ball' : i % 8 ? 'flame' : 'bolt', tone: i % 3 ? tone : ['pink', 'blue', 'violet', 'magenta'][i % 4], x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, size: size * (.35 + Math.random() * .9), seed: Math.random() * 9, rot: 0, spin: 0, tx: 0, ty: 0 }); }
+  for (let i = 0; i < 18; i++) { const a = -Math.PI / 2 + (Math.random() - .5) * 2.6, v = 420 + Math.random() * 640; parts.push({ shape: i % 4 ? 'ball' : i % 8 ? spark : 'bolt', tone: i % 3 ? tone : ['pink', 'blue', 'violet', 'magenta'][i % 4], x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, size: size * (.35 + Math.random() * .9), seed: Math.random() * 9, rot: 0, spin: 0, tx: 0, ty: 0 }); }
 }
 const ease = k => { k = Math.min(1, Math.max(0, k)); const q = k - 1; return 1 + 2.2 * q * q * q + 1.2 * q * q; };
 function frame(now) {
