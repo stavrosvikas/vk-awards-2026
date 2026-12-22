@@ -36,6 +36,8 @@ strokes(document.getElementById('root'), [document.getElementById('root')], '::b
 const wg = document.getElementById('root'), cta = app.querySelector('.cta');
 const align = () => { const a = wg.getBoundingClientRect(), b = cta.getBoundingClientRect(); cta.style.setProperty('--gw', a.width + 'px'); cta.style.setProperty('--gx', a.left - b.left + 'px'); };
 new ResizeObserver(align).observe(wg); align();
+// τα σχήματα στις κάρτες ακολουθούν τη θέση του τίτλου
+for (const c of app.querySelectorAll('.cat')) { const h = c.querySelector('.head'), put = () => c.style.setProperty('--ht', h.offsetTop + h.offsetHeight + 'px'); new ResizeObserver(put).observe(h); put(); }
 // στέλνει το ύψος στη σελίδα που το φιλοξενεί
 const tell = () => parent !== window && parent.postMessage({ vkAwardsHeight: Math.ceil(document.getElementById('root').getBoundingClientRect().height) }, '*');
 new ResizeObserver(tell).observe(document.getElementById('root')); tell();

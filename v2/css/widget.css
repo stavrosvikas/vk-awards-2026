@@ -27,9 +27,10 @@ html[data-demo] body{padding-top:0}  /* η λωρίδα του μενού DEMO �
 .wg .cat{--in:18px;--bs:min(230px,20vw);padding:var(--in) var(--in) 0}
 .wg .cat .head{margin:0}
 .wg .cat .head .l1{margin-top:.05em}
-/* το σχήμα ξεπροβάλλει πίσω από τις αφίσες, κάτω από τον τίτλο: δεν ακουμπάει τα γράμματα */
-.wg .cat>.blob{width:var(--bs)!important;left:calc(50% - var(--bs) / 2)!important;top:calc(100% - var(--pw) * 1.75 - var(--bs) * .5 + var(--dy))!important;--dy:calc(var(--bs) * .2)}
-.wg .cat.tone-blue>.blob{--dy:calc(var(--bs) * .28)}
+/* το σχήμα κρέμεται από τον τίτλο: ξεκινάει --air κάτω από τα γράμματα (--ht, το κάτω μέρος του τίτλου, από το widget.js)
+   και χώνεται πίσω από τις αφίσες. --off: το άδειο πάνω μέρος στο κουτί του κάθε σχήματος */
+.wg .cat>.blob{--off:.126;--air:clamp(12px,1.5vw,18px);width:var(--bs)!important;left:calc(50% - var(--bs) / 2)!important;top:calc(var(--ht,110px) + var(--air) - var(--bs) * var(--off))!important}
+.wg .cat.tone-blue>.blob{--off:.02}  /* γυρνάει, και στην πιο ψηλή του θέση δεν πρέπει να φτάνει τα γράμματα */
 /* η ρόδα έχει λίγο μικρότερη ακτίνα, για να φαίνεται πιο πολύ το τόξο */
 .wg .cat .wheel-box{margin:auto calc(var(--in) * -1) 0}
 .wg .cat .wheel{--R:calc(var(--pw) * .66 * var(--n) / 6.2832)}
@@ -67,7 +68,7 @@ html[data-demo] body{padding-top:0}  /* η λωρίδα του μενού DEMO �
   .wg .box{padding:18px 12px 12px;gap:12px}
   .wg .vk-logo{width:min(140px,42%)}.wg .aw-logo{width:min(240px,70%)}
   .wg .has-by .vk-logo{width:104px}.wg .has-by .aw-logo{width:180px}.wg .has-by .mark{gap:7px}.wg .by{font-size:12px;gap:7px;margin-top:4px}.wg .by img{width:118px}
-  .wg .ws-a{width:132px;left:-20px;top:46px}.wg .ws-b{width:104px;right:10px;top:52px}
+  .wg .ws-a{width:132px;left:-20px;top:46px}.wg .ws-b{width:100px;right:4px;top:38px}
   .wg .pick2{gap:8px}
   .wg .cat,.wg .has-by .cat{min-height:236px;--pw:66px;--in:12px;--bs:128px;border-radius:16px}
   .wg .cat .head .l2{font-variation-settings:'wght' 500,'wdth' 700;margin-top:.14em}
