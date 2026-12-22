@@ -11,10 +11,10 @@
 ## Widget
 Μπαίνει μέσα στο `main.vk-after-cover`, **πριν από το `div.vk-view-toggle`** (τα εικονίδια grid και list). Τα εικονίδια αλλάζουν τα posts, άρα μένουν κολλημένα πάνω από αυτά, και το widget πάει πάνω από τα εικονίδια.
 
-Ίδιος κώδικας με την πρώτη έκδοση, με άλλη διεύθυνση και αρχικό ύψος 473px:
+Ίδιος κώδικας με την πρώτη έκδοση, με άλλη διεύθυνση και αρχικό ύψος 472px:
 ```html
 <iframe src="/awards-2026/v2/widget.html" title="ΒΙΝΤΕΟ ΚΛΑΜΠ Awards 2026" scrolling="no"
-        style="width:100%;border:0;display:block;height:473px;margin-bottom:40px"></iframe>
+        style="width:100%;border:0;display:block;height:472px;margin-bottom:40px"></iframe>
 <script>
 addEventListener('message', e => { if (e.data && e.data.vkAwardsHeight) document.querySelector('iframe[title^="ΒΙΝΤΕΟ ΚΛΑΜΠ Awards"]').style.height = e.data.vkAwardsHeight + 'px'; });
 </script>
