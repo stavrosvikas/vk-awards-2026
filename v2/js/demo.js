@@ -20,6 +20,6 @@ d.querySelector('.go').addEventListener('click', () => { d.open = false; });
 draw(); document.body.append(d);
 // η μπάρα του vinteoklamp.gr με τις πραγματικές της διαστάσεις: μικραίνει μετά τα 50px και μεγαλώνει ξανά μόνο στην κορυφή
 if (bar) {
-  const b = document.createElement('div'); b.className = 'fake-bar'; b.innerHTML = '<i></i><img src="img/logo_line.svg" alt=""><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>'; document.body.prepend(b);
+  const b = document.createElement('div'); b.className = 'fake-bar'; b.innerHTML = '<i></i><a href="demo/home.html" aria-label="Πίσω στην αρχική του site"><img src="img/logo_line.svg" alt=""></a><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>'; document.body.prepend(b);
   const size = () => { if (scrollY > 50) b.classList.add('small'); else if (scrollY < 5) b.classList.remove('small'); }; addEventListener('scroll', size, { passive: true }); size();
 }
