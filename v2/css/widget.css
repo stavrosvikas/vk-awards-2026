@@ -50,9 +50,9 @@ html[data-demo] body{padding-top:0}  /* η λωρίδα του μενού DEMO �
 .wg .box:active .cta{transform:scale(.96)}
 .wg .box:focus-visible{outline:3px solid #fff;outline-offset:-8px;border-radius:18px}
 /* στενό desktop και tablet: λίγο μικρότερο λογότυπο, για να μένει ο κεραυνός έξω από τα γράμματα */
-@media (min-width:761px) and (max-width:960px){
+@media (min-width:761px) and (max-width:1120px){
   .wg .has-by .vk-logo{width:44%}
-  .wg .ws-b{width:11.5vw;left:calc((100% - 60px) * .357 - 11.5vw * .42)}
+  .wg .ws-b{width:11.5vw;left:calc((100% - 60px) * .357 - 11.5vw * .55)}
 }
 @media (max-width:760px){
   .wg .box{grid-template:"mark" auto "pick" auto "cta" auto / minmax(0,1fr);padding:24px 18px 18px;gap:18px}

@@ -5,6 +5,7 @@ import { start, scan, burst } from './shapes.js';
 import { fire } from './pulse.js';
 import { strokes } from './strokes.js';
 import { siteBars } from './site-bars.js';
+import { scrollbar } from './scrollbar.js';
 import { waveLogo } from './logo.js';
 import { glassTitle } from './title-fx.js';
 
@@ -16,7 +17,7 @@ const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase
 const caps = s => s.normalize('NFD').replace(/[\u0301\u0308]/g, '').normalize('NFC').toUpperCase();
 // χρώμα της μπάρας κύλισης: της κατηγορίας μέσα, gradient στην αρχική. Ο Chrome δεν ξαναβάφει μόνος του
 // τη μπάρα όταν αλλάζει το χρώμα, οπότε την κρύβουμε και την ξαναδείχνουμε για ένα frame
-const setSb = c => { const h = document.documentElement; c ? h.style.setProperty('--sb', c) : h.style.removeProperty('--sb'); h.style.overflowY = 'hidden'; void h.offsetWidth; h.style.overflowY = ''; };
+const setSb = c => { const h = document.documentElement; c ? h.style.setProperty('--sb', c) : h.style.removeProperty('--sb'); };
 const fmt = n => n.toLocaleString('el-GR');
 const ICON = {
   back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
@@ -178,6 +179,6 @@ async function route() {
   root.className = ''; setSb(null); scrollTo(0, 0);
   if (k) await category(k); else home();
 }
-start(document.getElementById('back'), document.getElementById('front')); siteBars(root);
+start(document.getElementById('back'), document.getElementById('front')); siteBars(root); scrollbar(root);
 addEventListener('awards:refresh', route);
 route();

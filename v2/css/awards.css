@@ -212,13 +212,14 @@ html[data-demo=bar]{--demo-top:0px;--fb:80px}html[data-demo=bar] body{padding-to
 .minebox .list{margin:0;padding:0;min-height:0}.minebox .row.mine>button{background:#000}
 .minebox .row .you{display:none!important}
 
-/* λεπτή μπάρα κύλισης στο χρώμα της κατηγορίας, γκρι εκεί που δεν έχει φτάσει */
-/* χωρίς βελάκια: το Chrome δείχνει βελάκια όταν υπάρχει scrollbar-color, γι' αυτό αυτό μένει μόνο για τον Firefox.
-   Στην αρχική (χωρίς κατηγορία) η μπάρα παίρνει το gradient του brand */
-html::-webkit-scrollbar{width:6px;height:6px}html::-webkit-scrollbar-track{background:#2a2a30}
-html::-webkit-scrollbar-button{display:none;width:0;height:0}
-html::-webkit-scrollbar-thumb{background:var(--sb,linear-gradient(#0544BD,#7E2BC5,#BC38B1,#F34AA2));border-radius:6px}
-@-moz-document url-prefix(){html{scrollbar-width:thin;scrollbar-color:var(--sb,#BC38B1) #2a2a30}}
+/* λεπτή μπάρα κύλισης στο χρώμα της κατηγορίας, στην αρχική με το gradient του brand. Τη φτιάχνει το scrollbar.js:
+   ξεκινάει κάτω από το header του site και είναι ίδια σε υπολογιστή και κινητό. Η μπάρα του browser κρύβεται μόνο αν τρέξει το script */
+html.own-sb{scrollbar-width:none}html.own-sb::-webkit-scrollbar{display:none}
+.sbar{position:fixed;right:0;top:var(--site-top);bottom:var(--site-bottom);width:4px;z-index:18;touch-action:none}
+.sbar::before{content:"";position:absolute;inset:0 0 0 -8px}  /* μεγαλύτερος χώρος για να την πιάνεις με το ποντίκι */
+.sbar i{position:absolute;left:0;right:0;top:0;background:var(--sb,linear-gradient(#0544BD,#7E2BC5,#BC38B1,#F34AA2));border-radius:2px}
+.sbar[hidden]{display:none}
+@media (pointer:coarse),(max-width:600px){.sbar{width:3px;pointer-events:none}}
 /* μετά την ψήφο: μπάρα στο κάτω μέρος, στο χρώμα της κατηγορίας, με την άλλη κατηγορία και το share */
 .afterbar{position:fixed;left:0;right:0;bottom:calc(var(--site-bottom) + 16px);z-index:8;display:flex;justify-content:center;padding:0 var(--pad);pointer-events:none;animation:up .5s cubic-bezier(.2,.8,.2,1) both}
 @keyframes up{from{transform:translateY(140%)}}

@@ -22,7 +22,7 @@
 3. Χορηγός: `SPONSOR` στο `js/config.js` (`{ name, logo }`), τότε κάτω από το AWARDS 2026 βγαίνει «by [λογότυπο]». Με `null` δεν βγαίνει τίποτα.
 4. Credit του TMDB για τα εξώφυλλα: εκκρεμεί, μπαίνει από εσένα.
 
-Μπαίνει μέσα στο `main.vk-after-cover`, πριν από το `section.vk-grid`, στο ίδιο πλάτος (1140px):
+Μπαίνει μέσα στο `main.vk-after-cover`, πριν από το `div.vk-view-toggle` (τα εικονίδια grid και list ανήκουν στα posts και μένουν από κάτω), στο ίδιο πλάτος (1140px):
 ```html
 <iframe src="/awards-2026/widget.html" title="ΒΙΝΤΕΟ ΚΛΑΜΠ Awards 2026" scrolling="no"
         style="width:100%;border:0;display:block;height:450px;margin-bottom:40px"></iframe>
