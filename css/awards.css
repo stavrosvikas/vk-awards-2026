@@ -162,6 +162,8 @@ html[data-demo]{--site-top:52px}html[data-demo] body{padding-top:52px}
 /* μεγάλα σχήματα που φαίνονται μόνο μέσα στο πάνω κομμάτι (data-mask=".in"), δεξιά κι αριστερά του τίτλου */
 .bar .in .blob{position:absolute;width:clamp(170px,21vw,270px);top:50%;margin-top:calc(clamp(170px,21vw,270px) * -.5)}
 .bar .fs-a{left:clamp(48px,6%,90px)}.bar .fs-c{right:clamp(48px,6%,90px)}
+/* όσο είναι ανοιχτή η αναζήτηση φεύγουν, γιατί ζωγραφίζονται πάνω από το πεδίο */
+.bar.searching .in .blob{display:none}
 @media (max-width:820px){.bar .in .blob{display:none}}
 
 /* μετά την ψήφο: η δική μου επιλογή καρφιτσωμένη πάνω από την πρώτη, σε άλλο χρώμα */

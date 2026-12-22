@@ -7,8 +7,8 @@ html[data-demo] body{padding-top:0}  /* η λωρίδα του μενού DEMO �
 .wg .box{position:relative;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);align-items:center;gap:28px;padding:26px 30px}
 .wg .mark{width:100%;gap:10px}
 /* μεγάλα, ογκώδη σχήματα που κόβονται στις άκρες του widget, δίπλα στο ΒΙΝΤΕΟ ΚΛΑΜΠ (όχι μικρά σκόρπια) */
-.wg .ws-a{width:230px;left:-125px;top:-70px}
-.wg .ws-b{width:190px;left:-70px;bottom:-75px}
+.wg .ws-a{width:min(230px,21vw);left:-125px;top:-70px}
+.wg .ws-b{width:min(190px,19vw);left:-70px;bottom:-75px}
 .wg .vk-logo{width:min(210px,72%)}
 .wg .aw-logo{width:80%;margin-top:0}
 .wg .by{font-size:12px}
